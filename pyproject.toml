@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cameraaudit"
+version = "1.0.0"
+description = "Cameras share flat networks with workstations, run firmware nobody updates and often stream to anyone. CameraAudit identifies them by vendor and model, and checks the stream, snapshot and ONVIF access that needs no password — without ever playing a stream."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "ip-camera", "cctv", "rtsp", "onvif", "hikvision", "dahua", "nvr", "iot"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/CameraAudit"
+Issues = "https://github.com/BegdeBekir/CameraAudit/issues"
+
+[project.scripts]
+cameraaudit = "cameraaudit.cli:main"
+
+[tool.setuptools]
+packages = ["cameraaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
