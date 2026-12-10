@@ -4,6 +4,10 @@
 
 **Cameras share flat networks with workstations, run firmware nobody updates and often stream to anyone. CameraAudit identifies them by vendor and model, and checks the stream, snapshot and ONVIF access that needs no password — without ever playing a stream.**
 
+![CameraAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 When ONVIF answers without authentication, the media profiles and their RTSP stream URIs are read too
 (GetProfiles / GetStreamUri) and listed in the finding. `--discover` finds ONVIF devices on the local segment that no
 scan listed (WS-Discovery Probe for NetworkVideoTransmitter); no targets are needed with it.
